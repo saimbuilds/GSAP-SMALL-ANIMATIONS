@@ -1,0 +1,98 @@
+/* *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gilroy', sans-serif;
+}
+html, body{
+    height: 100%;
+    width: 100%;
+}
+#main{
+    height: 100%;
+    width: 100%;
+    background-color: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#cursor{
+    height: 20px;
+    width: 20px;
+    background-color: #EEEE;
+    border-radius: 50%;
+    position: fixed;
+     Is liye takay hr page pr cursor rhy agr absolute di to it means ky lets say agr multiple pages hai to wo phir first pr he sirf rhy ga to fixed sy har page pr aa jaiye ga 
+    font-size: 5px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    z-index: 9;
+    pointer-events: none;
+}
+#image{
+    height: 30vw;
+    width: 70vw;
+    background-color: red;
+    position: relative;
+}
+#image img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+
+}
+#overlay{
+    height: 100%;
+    width: 100%;
+    background-color: #ff000000;
+    position: absolute;
+    z-index: 10;
+} */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gilroy', sans-serif;
+}
+html, body{
+    height: 100%;
+    width: 100%;
+}
+#main{
+    height: 100%;
+    width: 100%;
+    background-color: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#cursor{
+    position: fixed;
+    height: 20px;
+    width: 20px;
+    background-color: rgb(146, 136, 255);
+    border-radius: 50%;
+    font-size: 5px;
+    /* padding: 1vw; */
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    /* text-align: center; */
+    overflow: hidden;
+    z-index: 9;
+    pointer-events: none;
+}
+#image{
+    height: 40vw;
+    width: 50vw;
+    background-color: red;
+    overflow: hidden;
+}
+#image img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}

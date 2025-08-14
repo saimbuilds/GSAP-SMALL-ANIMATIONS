@@ -1,0 +1,160 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://gistcdn.githack.com/mfd/09b70eb47474836f25a21660282ce0fd/raw/e06a670afcb2b861ed2ac4a1ef752d062ef6b46b/Gilroy.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="page1"></div>
+    <div id="page2">
+        <div id="move">
+            <div class="marquee">
+                <h1>Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+            </div>
+            <div class="marquee">
+                <h1>Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">  </div>
+            <div class="marquee">
+                <h1>Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+            </div>
+             <div class="marquee">
+                <h1>Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+            </div>
+             <div class="marquee">
+                <h1>Building Better Brands</h1>
+                <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg" alt="">
+            </div>
+          
+        </div>
+    </div>
+    <div id="page3"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="./script.js"></script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get In Touch - Infinite Marquee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 50px;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .ticker {
+            padding: 1vw;
+            white-space: nowrap;
+        }
+          
+        .ticker:first-child {
+            background-color: #00ff88;
+            transform: rotateZ(-2deg);
+            scale: 1.1;
+        }
+
+        .ticker:last-child {
+            background-color: #1f1f1f;
+            transform: rotateZ(2deg);
+            scale: 1.1;
+        }
+
+        .ticker-wrap {
+            display: flex;
+            gap: 20px;
+        }
+
+        .ticker-text {
+            color: #000;
+            font-size: clamp(40px, 4.375vw, 70px);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .ticker:last-child .ticker-text {
+            color: #fff;
+        }
+
+        .accent {
+            color: #0000008f;
+            font-family: 'Caveat', cursive;
+            font-weight: 500;
+            font-size: 1.1em;
+        }
+
+        .ticker:last-child .accent {
+            color: #00ff88;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <div class="ticker" data-duration="20">
+            <div class="ticker-wrap">
+                <div class="ticker-text">Let's collaborate • Drop me a line at <span class="accent">hello@studio.com</span> • Available for <span class="accent">freelance projects</span> • Ready to create something amazing •</div>
+            </div>
+        </div>
+        
+        <div class="ticker" data-duration="10">
+            <div class="ticker-wrap">
+                <div class="ticker-text">Connect with me <span class="accent">@yourhandle</span> • Open to new <span class="accent">opportunities</span> • Let's build something <span class="accent">incredible</span> together •</div>
+            </div>
+        </div>
+        
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.ticker').forEach(ticker => {
+                const inner = ticker.querySelector('.ticker-wrap')
+                const content = inner.querySelector('.ticker-text')
+                const duration = ticker.getAttribute('data-duration')
+                inner.append(content.cloneNode(true))
+                
+                const animations = []
+                inner.querySelectorAll('.ticker-text').forEach(element => {
+                    const animation = gsap.to(element, { 
+                        x: "-100%", 
+                        repeat: -1, 
+                        duration: duration, 
+                        ease: 'linear' 
+                    })
+                    animations.push(animation)
+                })
+
+                ticker.addEventListener('mouseenter', () => {
+                    animations.forEach(anim => anim.pause())
+                })
+                
+                ticker.addEventListener('mouseleave', () => {
+                    animations.forEach(anim => anim.play())
+                })
+            })
+        })
+    </script>
+</body>
+</html> 
